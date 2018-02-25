@@ -1,0 +1,7 @@
+You may want something to launch automatically on boot. The Raspberry Pi is a Linux system and has many different places you can use to configure things to launch on boot.
+
+Some of the options:
+
+* [`/etc/rc.local`](https://www.raspberrypi.org/documentation/linux/usage/rc-local.md)  - edit the file and add what you want before the `exit` line
+* [`crontab`](https://www.raspberrypi.org/documentation/linux/usage/cron.md) - The root user can use the @reboot line to autolaunch something.
+* [systemd](https://www.raspberrypi.org/documentation/linux/usage/systemd.md) - the proper way of launching and managing (stop, start, restart, status) a command.
