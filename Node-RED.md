@@ -7,3 +7,7 @@ update-nodejs-and-nodered
 ```
 
 You might want to run that twice to make sure the full update happens.
+
+Autolaunch on boot
+
+`sudo systemctl enable nodered.service`
