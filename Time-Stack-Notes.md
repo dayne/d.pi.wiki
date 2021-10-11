@@ -1,6 +1,9 @@
-# t3 time stack
+# time stacken notes
 General steps
-* [install dependencies](#install-dependencies): [mosquitto](#install-mosquitto), [Influx](#install-influx), [Grafana](#install-grafana)
+* [install dependencies](#install-dependencies): 
+  * [mosquitto](#install-mosquitto)
+  * [Influx](#install-influx)
+  * [Grafana](#install-grafana)
 * [setup a time-series database](#setup-influx)
 * [setup grafana with the database](#setup-grafana)
 * [add the database to node-red](#setup-nodered)
@@ -50,11 +53,29 @@ sudo systemctl enable grafana-server.service
 sudo systemctl status grafana-server
 ```
 
-Head over to your system on port 3000 and login as admin/admin and change the password.
+## install telegraph
+
+```
+curl -sL https://repos.influxdata.com/influxdb.key | sudo apt-key add -
+DISTRIB_ID=$(lsb_release -c -s)
+echo "deb https://repos.influxdata.com/debian ${DISTRIB_ID} stable" | sudo tee /etc/apt/sources.list.d/influxdb.list
+
+sudo apt-get update
+sudo apt-get install telegraf
+sudo systemctl enable telegraf
+sudo systemctl start telegraf
+```
 
 ## setup influx
 
 The configuration file `/etc/influxdb/influxdb.conf` can be used to enable/disable lots of features.
+
+* ensure HTTP enabled
+* bind to standard port
+* create users (optional for playgrounds)
+  * create an admin user
+  * create a data provider user (writer)
+  * create a data consumer user (reader)
 
 You can connect to the influx server command line console by typing `influx` whereupon you can do a few key comments;
 * `show databases`
@@ -71,18 +92,48 @@ influx
 > use database testing
 ```
 
+## setup telegraf
+
+```
+sudo nano /etc/telegraph/telegraph.conf
+```
+
+add the following at the bottom of the file
+```
+[[inputs.mqtt_consumer]]
+  servers = ["tcp://127.0.0.1:1883"]
+  connection_timeout = "30s"
+  qos = 0
+  topics = [ "rtl_433/#" ]
+  client_id = "telegraf"
+  persistent_session = false
+  data_format = "json"
+[[outputs.influxdb]]
+  urls = ["http://127.0.0.1:8086"]
+  database = "testing"
+  user_agent = "telegraf"
+```
+
+```
+sudo systemctl restart telegraf
+```
+
 ## setup grafana
 
-Login to grafana on port 3000.
+Login to grafana on port 3000. The first time you login as `admin` and password `admin`. Change the password!
 
 Configuration menu (sidebar) -> Data Sources -> Add data source -> InfluxDB 
 URL: HTTP://localhost:8086
 Database: testing
 
-## setup nodered
+## setup rtl_433
 
+```
+rtl_433 -C si -F "mqtt://localhost:1883,events=rtl_433[/model][/id]"
+```
 
-## 
+## set node-red
 
+**mqtt-in node** with Topic: `rtl_433/#` outputting to a JSON node.
 
 
