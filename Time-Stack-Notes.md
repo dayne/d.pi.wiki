@@ -10,6 +10,10 @@ General steps
 * stream data to the database
 * create dashboard 
 
+## references & links
+
+* [guti.in's rtl sdr pi tig](https://guti.in/posts/2020-07-11-rtl-sdr-rpi-influxdb-temperature-monitoring/)
+
 ## install dependencies
 
 Always good to start with an up-to-date system:
