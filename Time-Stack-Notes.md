@@ -134,6 +134,15 @@ Database: testing
 _note to self: This section should move to another location as this a source of time series data but not the focus of the time stack._
 
 * Install [rtl_433](https://github.com/merbanan/rtl_433)
+  ```
+  sudo su -
+  cd /usr/local/src
+  git clone https://github.com/merbanan/rtl_433
+  cd rtl_433/build
+  cmake ..
+  make
+  make install
+  ```
 * `sudo apt install supervisor`
 
 create `/usr/local/bin/rtl433-to-mqtt.sh`
