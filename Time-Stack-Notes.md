@@ -133,24 +133,27 @@ Database: testing
 ## setup rtl_433
 _note to self: This section should move to another location as this a source of time series data but not the focus of the time stack._
 
-* Install [rtl_433](https://github.com/merbanan/rtl_433)
-  ```
-  sudo su -
-  cd /usr/local/src
-  git clone https://github.com/merbanan/rtl_433
-  cd rtl_433/build
-  cmake ..
-  make
-  make install
-  ```
-* `sudo apt install supervisor`
+Install [rtl_433](https://github.com/merbanan/rtl_433)
+```
+sudo su -
+cd /usr/local/src
+git clone https://github.com/merbanan/rtl_433
+cd rtl_433/build
+cmake ..
+make
+make install
+```
 
 create `/usr/local/bin/rtl433-to-mqtt.sh` _hint: `sudo nano`_
 ```
 #!/bin/bash
 rtl_433 -C si -F "mqtt://localhost:1883,events=rtl_433[/model][/id]"
 ```
+make it executable
 `sudo chmod +x /usr/local/bin/rtl433.sh`
+
+Install supervisor to autolaunch and relaunch.
+`sudo apt install supervisor`
 
 `sudo nano /etc/supervisor/supervisord.conf`
 Append the following at the end:
@@ -163,8 +166,11 @@ stderr_logfile=/var/log/long.err.log
 stdout_logfile=/var/log/long.out.log
 ```
 
+Restart supervisor and check to see if rtl_433 is running:
 `sudo systemctl restart supervisor`
 `ps -Aef | grep rtl`
+
+If it is not running check the syslog for any error messages: `tail -n 100 /var/log/syslog`
 
 ## set node-red
 
