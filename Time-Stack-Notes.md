@@ -145,14 +145,15 @@ _note to self: This section should move to another location as this a source of 
   ```
 * `sudo apt install supervisor`
 
-create `/usr/local/bin/rtl433-to-mqtt.sh`
+create `/usr/local/bin/rtl433-to-mqtt.sh` _hint: `sudo nano`
 ```
 #!/bin/bash
 rtl_433 -C si -F "mqtt://localhost:1883,events=rtl_433[/model][/id]"
 ```
-`chmod +x rtl433.sh`
+`sudo chmod +x /usr/local/bin/rtl433.sh`
 
 `sudo nano /etc/supervisor/supervisord.conf`
+Append the following at the end:
 ```
 [program:rtl_433]
 command=/usr/local/bin/rtl433-to-mqtt.sh
@@ -161,6 +162,9 @@ autorestart=true
 stderr_logfile=/var/log/long.err.log
 stdout_logfile=/var/log/long.out.log
 ```
+
+`sudo systemctl restart supervisor`
+`ps -Aef | grep rtl`
 
 ## set node-red
 
