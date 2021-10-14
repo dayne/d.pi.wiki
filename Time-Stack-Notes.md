@@ -131,9 +131,26 @@ URL: HTTP://localhost:8086
 Database: testing
 
 ## setup rtl_433
+_note to self: This section should move to another location as this a source of time series data but not the focus of the time stack._
 
+* Install [rtl_433](https://github.com/merbanan/rtl_433)
+* `sudo apt install supervisor`
+
+create `/usr/local/bin/rtl433-to-mqtt.sh`
 ```
+#!/bin/bash
 rtl_433 -C si -F "mqtt://localhost:1883,events=rtl_433[/model][/id]"
+```
+`chmod +x rtl433.sh`
+
+`sudo nano /etc/supervisor/supervisord.conf`
+```
+[program:rtl_433]
+command=/usr/local/bin/rtl433-to-mqtt.sh
+autostart=true
+autorestart=true
+stderr_logfile=/var/log/long.err.log
+stdout_logfile=/var/log/long.out.log
 ```
 
 ## set node-red
