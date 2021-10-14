@@ -7,3 +7,4 @@ Some of the options:
 * [`systemd`](https://www.raspberrypi.org/documentation/linux/usage/systemd.md) - the proper way of launching and managing (stop, start, restart, status) a command.
 * `/home/pi/.config/lxsession/LXDE-pi/autostart` - launch an app in the desktop environment.
   * append to end of the autostart lines like: `@lxterminal -e /home/pi/bin/launch_script.sh` to run a script in a terminal. 
+* [`supervisord`](https://www.hagensieker.com/wordpress/2019/03/06/how-to-keep-rtl_433-alive-for-your-home-automation-using-supervisor/) example
