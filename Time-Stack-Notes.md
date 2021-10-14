@@ -145,7 +145,7 @@ _note to self: This section should move to another location as this a source of 
   ```
 * `sudo apt install supervisor`
 
-create `/usr/local/bin/rtl433-to-mqtt.sh` _hint: `sudo nano`
+create `/usr/local/bin/rtl433-to-mqtt.sh` _hint: `sudo nano`_
 ```
 #!/bin/bash
 rtl_433 -C si -F "mqtt://localhost:1883,events=rtl_433[/model][/id]"
