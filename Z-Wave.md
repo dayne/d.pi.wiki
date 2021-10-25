@@ -38,6 +38,15 @@ cd open-zwave
 make && make install && ldconfig && exit
 ```
 
+## zwave-js
+
+[node-zwave-js](https://zwave-js.github.io/node-zwave-js/#/)
+
+```
+npm i zwave-js
+
+
+### openzwave stuff
 Install the [node openzwave-shared](https://github.com/OpenZWave/node-openzwave-shared)
 ```
 npm install openzwave-shared
@@ -50,4 +59,5 @@ Install [[NodeRed]] [node-red-contrib-openzwave](https://github.com/OpenZWave/no
 cd ~/.node-red
 npm install node-red-contrib-openzwave
 ```
+
 
