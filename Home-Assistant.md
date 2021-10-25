@@ -20,6 +20,11 @@ Burn the image to the SD card using Raspberry Pi Imager (other OS) and insert in
 * create a user account and password
 * Walk through the wizard.
 
+### Configuration
+
+Configuration -> Configure the Z-Wave JS -> Submit (no keys to worry about yet).
+Configuration -> Add Integration -> Almond -> Login with GitHub
+
 
 
 
