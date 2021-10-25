@@ -1,0 +1,1 @@
+Using [[HomeAssistant]] is likely the _easy button_ way of getting Z-Wave setup. 
