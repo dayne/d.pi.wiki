@@ -5,4 +5,4 @@ The WyzeCam are IOT cameras. Like other IoT things, they are not without [securi
 
 To unlock those features you want them to be a [RTSP] source. This means installing [alternative firmware for RTSP](https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP).
 
-* install firmware
+* [install firmware](https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP)
