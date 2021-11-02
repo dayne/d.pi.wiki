@@ -22,9 +22,10 @@ Burn the image to the SD card using Raspberry Pi Imager (other OS) and insert in
 
 ### Configuration
 
-Configuration -> Configure the Z-Wave JS -> Submit (no keys to worry about yet).
-Configuration -> Add Integration -> Almond -> Login with GitHub
+* ~~Configuration -> Configure the Z-Wave JS -> Submit (no keys to worry about yet).~~
+* Configuration -> Add Integration -> Almond -> Login with GitHub
 
 
+### 
 
 
