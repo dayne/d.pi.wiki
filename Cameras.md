@@ -18,3 +18,6 @@ To unlock those features you want them to be a [RTSP] source. This means install
 * Check firmware update applied in WyzeApp
   * Connect to Camera -> Settings -> Device Info -> Firmware Version _(take note of the IP too)_
   * Enable RTSP in app: Camera -> Settings -> Advanced Settings -> RTSP Enable -> Create username/password on camera
+    * Creates an rtsp://user:pass@ip/live URL
+
+
